@@ -1,0 +1,2723 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Party Night App - Prototype Index</title>
+    <style>
+        /* Shared Wireframe Styles - Applies to all pages */
+        :root {
+            --primary-bg: #1a1a2e; /* Dark background */
+            --secondary-bg: #16213e; /* Slightly lighter dark */
+            --accent-neon: #e94560; /* Vibrant red/pink */
+            --text-light: #e0e0e0;
+            --text-dark: #a0a0a0;
+            --border-color: #0f3460;
+            --button-bg: #533483; /* Purple */
+            --button-hover: #e94560;
+            --spacing-unit: 1rem;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+            background-color: var(--primary-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+            padding: var(--spacing-unit);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 450px; /* Typical mobile width */
+            background-color: var(--secondary-bg);
+            border-radius: 12px;
+            padding: calc(var(--spacing-unit) * 2);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        h1, h2 {
+            color: var(--accent-neon);
+            margin-bottom: var(--spacing-unit);
+            font-size: 1.8rem;
+        }
+
+        p {
+            margin-bottom: var(--spacing-unit) * 1.5;
+            color: var(--text-dark);
+        }
+
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-unit);
+            margin-top: var(--spacing-unit) * 2;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: calc(var(--spacing-unit) * 0.8) calc(var(--spacing-unit) * 1.5);
+            background-color: var(--button-bg);
+            color: var(--text-light);
+            text-decoration: none;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn:hover {
+            background-color: var(--button-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .footer-note {
+            margin-top: calc(var(--spacing-unit) * 2);
+            font-size: 0.8rem;
+            color: var(--text-dark);
+        }
+
+        .footer-note a {
+            color: var(--accent-neon);
+            text-decoration: none;
+        }
+
+        .footer-note a:hover {
+            text-decoration: underline;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 600px) {
+            body {
+                padding: var(--spacing-unit);
+            }
+            .container {
+                padding: var(--spacing-unit);
+                border-radius: 8px;
+            }
+            h1 {
+                font-size: 1.6rem;
+            }
+            h2 {
+                font-size: 1.4rem;
+            }
+            .btn {
+                font-size: 0.95rem;
+                padding: calc(var(--spacing-unit) * 0.7) calc(var(--spacing-unit) * 1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Main Index Screen / Splash Page -->
+    <div class="container">
+        <!-- Project Title -->
+        <h1>Party Night App</h1>
+        <p>Your ultimate guide to local nightlife, meeting new people, and discovering amazing restaurants.</p>
+        
+        <!-- Placeholder for user/client information -->
+        <p>Welcome, Catherine Zeta Jones!</p>
+        <p>Email: testing.gmail26ol.com</p>
+
+        <!-- Navigation Links / Prototype Screens -->
+        <div class="button-group">
+            <a href="login.html" class="btn">Login / Sign Up</a>
+            <a href="dashboard.html" class="btn">Explore Dashboard</a>
+            <a href="user-profile.html" class="btn">View My Profile</a>
+            <a href="map-view.html" class="btn">Map View (Local People & Restaurants)</a>
+            <a href="restaurant-details.html" class="btn">Restaurant Details Example</a>
+            <a href="chat.html" class="btn">Messaging / Chat</a>
+            <a href="group-planning.html" class="btn">Group Creation / Party Planning</a>
+            <a href="settings.html" class="btn">Settings</a>
+        </div>
+    </div>
+
+    <!-- Discreet Documentation Link -->
+    <div class="footer-note">
+        <p>This is a prototype. For documentation and design insights, please refer to the <a href="#documentation">project brief</a>.</p>
+    </div>
+</body>
+</html>
+```
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login / Sign Up - Party Night App</title>
+    <style>
+        /* Shared Wireframe Styles */
+        :root {
+            --primary-bg: #1a1a2e; /* Dark background */
+            --secondary-bg: #16213e; /* Slightly lighter dark */
+            --accent-neon: #e94560; /* Vibrant red/pink */
+            --text-light: #e0e0e0;
+            --text-dark: #a0a0a0;
+            --border-color: #0f3460;
+            --button-bg: #533483; /* Purple */
+            --button-hover: #e94560;
+            --spacing-unit: 1rem;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+            background-color: var(--primary-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: var(--spacing-unit);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 400px; /* Typical mobile form width */
+            background-color: var(--secondary-bg);
+            border-radius: 12px;
+            padding: calc(var(--spacing-unit) * 2);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--border-color);
+        }
+
+        h2 {
+            color: var(--accent-neon);
+            text-align: center;
+            margin-bottom: calc(var(--spacing-unit) * 1.5);
+            font-size: 1.8rem;
+        }
+
+        .form-group {
+            margin-bottom: var(--spacing-unit);
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: calc(var(--spacing-unit) * 0.5);
+            color: var(--text-light);
+            font-weight: bold;
+        }
+
+        .form-group input[type="email"],
+        .form-group input[type="password"] {
+            width: 100%;
+            padding: calc(var(--spacing-unit) * 0.8);
+            background-color: #2c3a57;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-light);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input[type="email"]:focus,
+        .form-group input[type="password"]:focus {
+            border-color: var(--accent-neon);
+        }
+
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-unit);
+            margin-top: calc(var(--spacing-unit) * 2);
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: calc(var(--spacing-unit) * 0.8) calc(var(--spacing-unit) * 1.5);
+            background-color: var(--button-bg);
+            color: var(--text-light);
+            text-decoration: none;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn:hover {
+            background-color: var(--button-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .link-text {
+            text-align: center;
+            margin-top: var(--spacing-unit);
+            color: var(--text-dark);
+        }
+
+        .link-text a {
+            color: var(--accent-neon);
+            text-decoration: none;
+        }
+
+        .link-text a:hover {
+            text-decoration: underline;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 600px) {
+            body {
+                padding: var(--spacing-unit);
+            }
+            .container {
+                padding: var(--spacing-unit);
+                border-radius: 8px;
+            }
+            h2 {
+                font-size: 1.6rem;
+            }
+            .btn {
+                font-size: 0.95rem;
+                padding: calc(var(--spacing-unit) * 0.7) calc(var(--spacing-unit) * 1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login/Signup Page -->
+    <div class="container">
+        <h2>Welcome to Party Night App!</h2>
+        
+        <!-- Login Form Section -->
+        <section class="login-form">
+            <h3>Login</h3>
+            <form>
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" name="email" placeholder="testing.gmail26ol.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" name="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn">Log In</button>
+            </form>
+            <p class="link-text">Forgot password? <a href="#">Reset it</a></p>
+        </section>
+
+        <hr style="margin: 2rem 0; border-color: var(--border-color);">
+
+        <!-- Signup Form Section -->
+        <section class="signup-form">
+            <h3>Don't have an account?</h3>
+            <form>
+                <div class="form-group">
+                    <label for="signup-email">Email</label>
+                    <input type="email" id="signup-email" name="email" placeholder="testing.gmail26ol.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password" name="password" placeholder="Create a password" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirm-password">Confirm Password</label>
+                    <input type="password" id="confirm-password" name="confirm-password" placeholder="Confirm your password" required>
+                </div>
+                <button type="submit" class="btn" style="background-color: var(--accent-neon);">Sign Up</button>
+            </form>
+        </section>
+
+        <!-- Navigation back to Index -->
+        <p class="link-text" style="margin-top: 2rem;">
+            <a href="index.html">Back to Home</a>
+        </p>
+    </div>
+</body>
+</html>
+```
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Party Night App</title>
+    <style>
+        /* Shared Wireframe Styles */
+        :root {
+            --primary-bg: #1a1a2e; /* Dark background */
+            --secondary-bg: #16213e; /* Slightly lighter dark */
+            --accent-neon: #e94560; /* Vibrant red/pink */
+            --text-light: #e0e0e0;
+            --text-dark: #a0a0a0;
+            --border-color: #0f3460;
+            --button-bg: #533483; /* Purple */
+            --button-hover: #e94560;
+            --spacing-unit: 1rem;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+            background-color: var(--primary-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background-color: var(--secondary-bg);
+            padding: var(--spacing-unit);
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header h1 {
+            color: var(--accent-neon);
+            font-size: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .header .menu-icon {
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--text-light);
+            padding: 0 0.5rem;
+        }
+
+        .main-content {
+            flex-grow: 1;
+            padding: calc(var(--spacing-unit) * 1.5);
+            max-width: 800px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .search-bar {
+            margin-bottom: calc(var(--spacing-unit) * 1.5);
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: calc(var(--spacing-unit) * 0.8);
+            background-color: #2c3a57;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-light);
+            font-size: 1rem;
+            outline: none;
+            padding-left: calc(var(--spacing-unit) * 2.5); /* For icon */
+        }
+
+        .search-bar::before {
+            content: '🔍'; /* Search icon placeholder */
+            position: absolute;
+            left: var(--spacing-unit);
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-dark);
+        }
+
+        .section-title {
+            color: var(--text-light);
+            margin-bottom: var(--spacing-unit);
+            font-size: 1.3rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: calc(var(--spacing-unit) * 0.5);
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: var(--spacing-unit);
+            margin-bottom: calc(var(--spacing-unit) * 2);
+        }
+
+        .card {
+            background-color: var(--secondary-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 100px;
+            background-color: #3b4d70; /* Placeholder color */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .card-content {
+            padding: var(--spacing-unit);
+        }
+
+        .card-content h3 {
+            color: var(--accent-neon);
+            font-size: 1.1rem;
+            margin-bottom: calc(var(--spacing-unit) * 0.5);
+        }
+
+        .card-content p {
+            font-size: 0.9rem;
+            color: var(--text-dark);
+        }
+
+        .card-content .action-btn {
+            display: inline-block;
+            padding: calc(var(--spacing-unit) * 0.5) var(--spacing-unit);
+            background-color: var(--button-bg);
+            color: var(--text-light);
+            text-decoration: none;
+            border-radius: 6px;
+            margin-top: var(--spacing-unit);
+            font-size: 0.85rem;
+            transition: background-color 0.3s ease;
+        }
+
+        .card-content .action-btn:hover {
+            background-color: var(--button-hover);
+        }
+
+        .footer-nav {
+            background-color: var(--secondary-bg);
+            padding: calc(var(--spacing-unit) * 0.8) var(--spacing-unit);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3);
+            border-top: 1px solid var(--border-color);
+            position: sticky;
+            bottom: 0;
+            width: 100%;
+        }
+
+        .nav-item {
+            text-align: center;
+            color: var(--text-dark);
+            text-decoration: none;
+            font-size: 0.8rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: color 0.3s ease;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            color: var(--accent-neon);
+        }
+
+        .nav-item .icon {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 1.3rem;
+            }
+            .main-content {
+                padding: var(--spacing-unit);
+            }
+            .card-grid {
+                grid-template-columns: 1fr; /* Stack cards on very small screens */
+            }
+            .footer-nav {
+                padding: calc(var(--spacing-unit) * 0.5) var(--spacing-unit);
+            }
+            .nav-item {
+                font-size: 0.75rem;
+            }
+            .nav-item .icon {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="menu-icon" onclick="alert('Menu / Settings button clicked!');">☰</div>
+        <h1>Party Night App</h1>
+        <div class="menu-icon" onclick="alert('Notifications button clicked!');">🔔</div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <!-- Search Bar -->
+        <div class="search-bar">
+            <input type="text" placeholder="Search people, restaurants, or parties...">
+        </div>
+
+        <!-- Nearby People Section -->
+        <section class="nearby-people">
+            <h2 class="section-title">Nearby People</h2>
+            <div class="card-grid">
+                <!-- Placeholder Person Card 1 -->
+                <div class="card">
+                    <div class="card-image">Profile Pic Placeholder</div>
+                    <div class="card-content">
+                        <h3>John Doe</h3>
+                        <p>25, Software Engineer</p>
+                        <p>Likes: Music, Dancing, Pizza</p>
+                        <a href="user-profile.html" class="action-btn">View Profile</a>
+                    </div>
+                </div>
+                <!-- Placeholder Person Card 2 -->
+                <div class="card">
+                    <div class="card-image">Profile Pic Placeholder</div>
+                    <div class="card-content">
+                        <h3>Jane Smith</h3>
+                        <p>28, Artist</p>
+                        <p>Likes: Cocktails, Live Bands</p>
+                        <a href="user-profile.html" class="action-btn">View Profile</a>
+                    </div>
+                </div>
+                <!-- Placeholder Person Card 3 -->
+                <div class="card">
+                    <div class="card-image">Profile Pic Placeholder</div>
+                    <div class="card-content">
+                        <h3>Alex Lee</h3>
+                        <p>22, Student</p>
+                        <p>Likes: Sports, Burgers, Bars</p>
+                        <a href="user-profile.html" class="action-btn">View Profile</a>
+                    </div>
+                </div>
+                <!-- More people can be added here -->
+            </div>
+        </section>
+
+        <!-- Restaurant Suggestions Section -->
+        <section class="restaurant-suggestions">
+            <h2 class="section-title">Restaurant Suggestions</h2>
+            <div class="card-grid">
+                <!-- Placeholder Restaurant Card 1 -->
+                <div class="card">
+                    <div class="card-image">Restaurant Image Placeholder</div>
+                    <div class="card-content">
+                        <h3>The Golden Spoon</h3>
+                        <p>Italian Cuisine • ★★★★☆</p>
+                        <p>Cozy atmosphere, great pasta!</p>
+                        <a href="restaurant-details.html" class="action-btn">View Details</a>
+                    </div>
+                </div>
+                <!-- Placeholder Restaurant Card 2 -->
+                <div class="card">
+                    <div class="card-image">Restaurant Image Placeholder</div>
+                    <div class="card-content">
+                        <h3>Neon Burger Joint</h3>
+                        <p>American Diner • ★★★★☆</p>
+                        <p>Best burgers and milkshakes in town.</p>
+                        <a href="restaurant-details.html" class="action-btn">View Details</a>
+                    </div>
+                </div>
+                <!-- Placeholder Restaurant Card 3 -->
+                <div class="card">
+                    <div class="card-image">Restaurant Image Placeholder</div>
+                    <div class="card-content">
+                        <h3>Sake Sushi Bar</h3>
+                        <p>Japanese • ★★★★★</p>
+                        <p>Fresh sushi, vibrant ambiance.</p>
+                        <a href="restaurant-details.html" class="action-btn">View Details</a>
+                    </div>
+                </div>
+                <!-- More restaurants can be added here -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Navigation -->
+    <footer class="footer-nav">
+        <a href="dashboard.html" class="nav-item active">
+            <span class="icon">🏠</span>
+            <span>Home</span>
+        </a>
+        <a href="map-view.html" class="nav-item">
+            <span class="icon">📍</span>
+            <span>Map</span>
+        </a>
+        <a href="chat.html" class="nav-item">
+            <span class="icon">💬</span>
+            <span>Chat</span>
+        </a>
+        <a href="group-planning.html" class="nav-item">
+            <span class="icon">🎉</span>
+            <span>Groups</span>
+        </a>
+        <a href="user-profile.html" class="nav-item">
+            <span class="icon">👤</span>
+            <span>Profile</span>
+        </a>
+    </footer>
+
+    <!-- Back to Index Link (for prototype navigation) -->
+    <p style="text-align: center; margin-top: 1rem; font-size: 0.8rem; color: var(--text-dark);">
+        <a href="index.html" style="color: var(--accent-neon); text-decoration: none;">Back to Prototype Index</a>
+    </p>
+</body>
+</html>
+```
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile - Party Night App</title>
+    <style>
+        /* Shared Wireframe Styles */
+        :root {
+            --primary-bg: #1a1a2e; /* Dark background */
+            --secondary-bg: #16213e; /* Slightly lighter dark */
+            --accent-neon: #e94560; /* Vibrant red/pink */
+            --text-light: #e0e0e0;
+            --text-dark: #a0a0a0;
+            --border-color: #0f3460;
+            --button-bg: #533483; /* Purple */
+            --button-hover: #e94560;
+            --spacing-unit: 1rem;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+            background-color: var(--primary-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background-color: var(--secondary-bg);
+            padding: var(--spacing-unit);
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header h1 {
+            color: var(--accent-neon);
+            font-size: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .header .icon-btn {
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--text-light);
+            padding: 0 0.5rem;
+            text-decoration: none;
+        }
+
+        .main-content {
+            flex-grow: 1;
+            padding: calc(var(--spacing-unit) * 1.5);
+            max-width: 600px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .profile-header {
+            text-align: center;
+            margin-bottom: calc(var(--spacing-unit) * 2);
+            background-color: var(--secondary-bg);
+            padding: calc(var(--spacing-unit) * 2);
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--border-color);
+        }
+
+        .profile-picture {
+            width: 120px;
+            height: 120px;
+            background-color: #3b4d70; /* Placeholder color */
+            border-radius: 50%;
+            margin: 0 auto var(--spacing-unit);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            border: 3px solid var(--accent-neon);
+            overflow: hidden;
+        }
+
+        .profile-picture img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-header h2 {
+            color: var(--text-light);
+            font-size: 2rem;
+            margin-bottom: calc(var(--spacing-unit) * 0.5);
+        }
+
+        .profile-header p {
+            color: var(--text-dark);
+            font-size: 1rem;
+            margin-bottom: var(--spacing-unit);
+        }
+
+        .edit-btn {
+            display: inline-block;
+            padding: calc(var(--spacing-unit) * 0.7) calc(var(--spacing-unit) * 1.5);
+            background-color: var(--button-bg);
+            color: var(--text-light);
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .edit-btn:hover {
+            background-color: var(--button-hover);
+            transform: translateY(-2px);
+        }
+
+        .profile-section {
+            background-color: var(--secondary-bg);
+            padding: calc(var(--spacing-unit) * 1.5);
+            border-radius: 12px;
+            margin-bottom: calc(var(--spacing-unit) * 1.5);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--border-color);
+        }
+
+        .profile-section h3 {
+            color: var(--accent-neon);
+            margin-bottom: var(--spacing-unit);
+            font-size: 1.3rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: calc(var(--spacing-unit) * 0.5);
+        }
+
+        .profile-section p, .profile-section ul {
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            margin-bottom: var(--spacing-unit);
+        }
+
+        .profile-section ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .profile-section ul li {
+            margin-bottom: calc(var(--spacing-unit) * 0.5);
+            padding-left: var(--spacing-unit);
+            position: relative;
+        }
+
+        .profile-section ul li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--accent-neon);
+            font-weight: bold;
+        }
+
+        .footer-nav {
+            background-color: var(--secondary-bg);
+            padding: calc(var(--spacing-unit) * 0.8) var(--spacing-unit);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3);
+            border-top: 1px solid var(--border-color);
+            position: sticky;
+            bottom: 0;
+            width: 100%;
+        }
+
+        .nav-item {
+            text-align: center;
+            color: var(--text-dark);
+            text-decoration: none;
+            font-size: 0.8rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: color 0.3s ease;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            color: var(--accent-neon);
+        }
+
+        .nav-item .icon {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 1.3rem;
+            }
+            .main-content {
+                padding: var(--spacing-unit);
+            }
+            .profile-header {
+                padding: var(--spacing-unit);
+            }
+            .profile-picture {
+                width: 100px;
+                height: 100px;
+            }
+            .profile-header h2 {
+                font-size: 1.8rem;
+            }
+            .edit-btn {
+                padding: calc(var(--spacing-unit) * 0.6) calc(var(--spacing-unit) * 1.2);
+                font-size: 0.9rem;
+            }
+            .profile-section {
+                padding: var(--spacing-unit);
+            }
+            .footer-nav {
+                padding: calc(var(--spacing-unit) * 0.5) var(--spacing-unit);
+            }
+            .nav-item {
+                font-size: 0.75rem;
+            }
+            .nav-item .icon {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <a href="dashboard.html" class="icon-btn">←</a>
+        <h1>My Profile</h1>
+        <a href="settings.html" class="icon-btn">⚙️</a>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <!-- Profile Header Section -->
+        <section class="profile-header">
+            <div class="profile-picture">
+                <!-- Replace with actual image later -->
+                <span>Photo Placeholder</span>
+            </div>
+            <h2>Catherine Zeta Jones</h2>
+            <p>Actress | Loves a good party and fine dining</p>
+            <a href="#" class="edit-btn" onclick="alert('Edit Profile feature not implemented in prototype.');">Edit Profile</a>
+        </section>
+
+        <!-- About Me Section -->
+        <section class="profile-section">
+            <h3>About Me</h3>
+            <p>
+                A vibrant individual who enjoys the buzz of city nightlife. Always up for meeting interesting people and exploring new culinary experiences. When I'm not on set, you'll find me trying out a new restaurant or dancing the night away.
+            </p>
+        </section>
+
+        <!-- Interests Section -->
+        <section class="profile-section">
+            <h3>Interests</h3>
+            <ul>
+                <li>Live Music & Concerts</li>
+                <li>Fine Dining & Food Exploration</li>
+                <li>Dancing & Nightclubs</li>
+                <li>Movie Nights</li>
+                <li>Art & Culture</li>
+            </ul>
+        </section>
+
+        <!-- Preferred Cuisine Section -->
+        <section class="profile-section">
+            <h3>Preferred Cuisine</h3>
+            <p>Italian, Mediterranean, Japanese, Modern American</p>
+        </section>
+    </main>
+
+    <!-- Footer Navigation -->
+    <footer class="footer-nav">
+        <a href="dashboard.html" class="nav-item">
+            <span class="icon">🏠</span>
+            <span>Home</span>
+        </a>
+        <a href="map-view.html" class="nav-item">
+            <span class="icon">📍</span>
+            <span>Map</span>
+        </a>
+        <a href="chat.html" class="nav-item">
+            <span class="icon">💬</span>
+            <span>Chat</span>
+        </a>
+        <a href="group-planning.html" class="nav-item">
+            <span class="icon">🎉</span>
+            <span>Groups</span>
+        </a>
+        <a href="user-profile.html" class="nav-item active">
+            <span class="icon">👤</span>
+            <span>Profile</span>
+        </a>
+    </footer>
+
+    <!-- Back to Index Link (for prototype navigation) -->
+    <p style="text-align: center; margin-top: 1rem; font-size: 0.8rem; color: var(--text-dark);">
+        <a href="index.html" style="color: var(--accent-neon); text-decoration: none;">Back to Prototype Index</a>
+    </p>
+</body>
+</html>
+```
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Map View - Party Night App</title>
+    <style>
+        /* Shared Wireframe Styles */
+        :root {
+            --primary-bg: #1a1a2e; /* Dark background */
+            --secondary-bg: #16213e; /* Slightly lighter dark */
+            --accent-neon: #e94560; /* Vibrant red/pink */
+            --text-light: #e0e0e0;
+            --text-dark: #a0a0a0;
+            --border-color: #0f3460;
+            --button-bg: #533483; /* Purple */
+            --button-hover: #e94560;
+            --spacing-unit: 1rem;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+            background-color: var(--primary-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background-color: var(--secondary-bg);
+            padding: var(--spacing-unit);
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header h1 {
+            color: var(--accent-neon);
+            font-size: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .header .icon-btn {
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--text-light);
+            padding: 0 0.5rem;
+            text-decoration: none;
+        }
+
+        .main-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            overflow: hidden; /* Prevent map overflow */
+        }
+
+        .map-container {
+            flex-grow: 1;
+            background-color: #3b4d70; /* Map placeholder color */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .map-overlay-info {
+            position: absolute;
+            bottom: var(--spacing-unit);
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: rgba(0, 0, 0, 0.7);
+            border-radius: 8px;
+            padding: calc(var(--spacing-unit) * 0.8) calc(var(--spacing-unit) * 1.2);
+            color: var(--text-light);
+            font-size: 0.9rem;
+            z-index: 10;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            max-width: 90%;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .map-legend {
+            background-color: var(--secondary-bg);
+            padding: var(--spacing-unit);
+            border-top: 1px solid var(--border-color);
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3);
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin: calc(var(--spacing-unit) * 0.5);
+            font-size: 0.9rem;
+            color: var(--text-dark);
+        }
+
+        .legend-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: calc(var(--spacing-unit) * 0.5);
+        }
+
+        .dot-person { background-color: var(--accent-neon); }
+        .dot-restaurant { background-color: #28a745; /* Green for restaurants */ }
+        .dot-event { background-color: #007bff; /* Blue for events */ }
+
+        .footer-nav {
+            background-color: var(--secondary-bg);
+            padding: calc(var(--spacing-unit) * 0.8) var(--spacing-unit);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3);
+            border-top: 1px solid var(--border-color);
+            position: sticky;
+            bottom: 0;
+            width: 100%;
+        }
+
+        .nav-item {
+            text-align: center;
+            color: var(--text-dark);
+            text-decoration: none;
+            font-size: 0.8rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: color 0.3s ease;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            color: var(--accent-neon);
+        }
+
+        .nav-item .icon {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 1.3rem;
+            }
+            .map-container {
+                font-size: 1.2rem;
+            }
+            .map-overlay-info {
+                padding: calc(var(--spacing-unit) * 0.6) calc(var(--spacing-unit) * 1);
+                font-size: 0.8rem;
+            }
+            .footer-nav {
+                padding: calc(var(--spacing-unit) * 0.5) var(--spacing-unit);
+            }
+            .nav-item {
+                font-size: 0.75rem;
+            }
+            .nav-item .icon {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <a href="dashboard.html" class="icon-btn">←</a>
+        <h1>Map View</h1>
+        <div class="icon-btn" onclick="alert('Filter options for map will go here!');">⚙️</div>
+    </header>
+
+    <!-- Main Content Area - Map -->
+    <main class="main-content">
+        <!-- Map Placeholder -->
+        <section class="map-container">
+            Map Placeholder (Integration with external mapping service would go here)
+
+            <!-- Overlay for current location / nearby info -->
+            <div class="map-overlay-info">
+                You are here: Current Location. Showing 5 people and 3 restaurants nearby.
+            </div>
+        </section>
+
+        <!-- Map Legend -->
+        <section class="map-legend">
+            <div class="legend-item">
+                <span class="legend-dot dot-person"></span> People
+            </div>
+            <div class="legend-item">
+                <span class="legend-dot dot-restaurant"></span> Restaurants
+            </div>
+            <div class="legend-item">
+                <span class="legend-dot dot-event"></span> Events/Groups
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Navigation -->
+    <footer class="footer-nav">
+        <a href="dashboard.html" class="nav-item">
+            <span class="icon">🏠</span>
+            <span>Home</span>
+        </a>
+        <a href="map-view.html" class="nav-item active">
+            <span class="icon">📍</span>
+            <span>Map</span>
+        </a>
+        <a href="chat.html" class="nav-item">
+            <span class="icon">💬</span>
+            <span>Chat</span>
+        </a>
+        <a href="group-planning.html" class="nav-item">
+            <span class="icon">🎉</span>
+            <span>Groups</span>
+        </a>
+        <a href="user-profile.html" class="nav-item">
+            <span class="icon">👤</span>
+            <span>Profile</span>
+        </a>
+    </footer>
+
+    <!-- Back to Index Link (for prototype navigation) -->
+    <p style="text-align: center; margin-top: 1rem; font-size: 0.8rem; color: var(--text-dark);">
+        <a href="index.html" style="color: var(--accent-neon); text-decoration: none;">Back to Prototype Index</a>
+    </p>
+</body>
+</html>
+```
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Details - Party Night App</title>
+    <style>
+        /* Shared Wireframe Styles */
+        :root {
+            --primary-bg: #1a1a2e; /* Dark background */
+            --secondary-bg: #16213e; /* Slightly lighter dark */
+            --accent-neon: #e94560; /* Vibrant red/pink */
+            --text-light: #e0e0e0;
+            --text-dark: #a0a0a0;
+            --border-color: #0f3460;
+            --button-bg: #533483; /* Purple */
+            --button-hover: #e94560;
+            --spacing-unit: 1rem;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+            background-color: var(--primary-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background-color: var(--secondary-bg);
+            padding: var(--spacing-unit);
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header h1 {
+            color: var(--accent-neon);
+            font-size: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .header .icon-btn {
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--text-light);
+            padding: 0 0.5rem;
+            text-decoration: none;
+        }
+
+        .main-content {
+            flex-grow: 1;
+            padding: calc(var(--spacing-unit) * 1.5);
+            max-width: 600px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .restaurant-image {
+            width: 100%;
+            height: 200px;
+            background-color: #3b4d70; /* Placeholder color */
+            border-radius: 12px;
+            margin-bottom: calc(var(--spacing-unit) * 1.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--border-color);
+        }
+
+        .restaurant-details-card {
+            background-color: var(--secondary-bg);
+            padding: calc(var(--spacing-unit) * 1.5);
+            border-radius: 12px;
+            margin-bottom: calc(var(--spacing-unit) * 1.5);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--border-color);
+        }
+
+        .restaurant-details-card h2 {
+            color: var(--text-light);
+            font-size: 2rem;
+            margin-bottom: calc(var(--spacing-unit) * 0.5);
+        }
+
+        .restaurant-details-card .meta-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-unit);
+            color: var(--text-dark);
+            font-size: 0.95rem;
+        }
+
+        .restaurant-details-card .rating {
+            color: #ffc107; /* Gold for stars */
+            font-weight: bold;
+        }
+
+        .description {
+            margin-bottom: var(--spacing-unit);
+            color: var(--text-dark);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: var(--spacing-unit);
+            margin-top: calc(var(--spacing-unit) * 1.5);
+        }
+
+        .btn {
+            flex: 1;
+            padding: calc(var(--spacing-unit) * 0.8) var(--spacing-unit);
+            background-color: var(--button-bg);
+            color: var(--text-light);
+            text-decoration: none;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        .btn.primary {
+            background-color: var(--accent-neon);
+        }
+
+        .btn:hover {
+            background-color: var(--button-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+        }
+
+        .btn.primary:hover {
+            background-color: #c73751; /* Darker accent on hover */
+        }
+
+        .section-title {
+            color: var(--accent-neon);
+            margin-top: calc(var(--spacing-unit) * 2);
+            margin-bottom: var(--spacing-unit);
+            font-size: 1.3rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: calc(var(--spacing-unit) * 0.5);
+        }
+
+        .menu-item, .review-item {
+            background-color: #2c3a57;
+            padding: var(--spacing-unit);
+            border-radius: 8px;
+            margin-bottom: calc(var(--spacing-unit) * 0.8);
+            border: 1px solid var(--border-color);
+        }
+
+        .menu-item h4 {
+            color: var(--text-light);
+            margin-bottom: calc(var(--spacing-unit) * 0.2);
+            font-size: 1.1rem;
+        }
+
+        .menu-item p {
+            color: var(--text-dark);
+            font-size: 0.9rem;
+        }
+
+        .menu-item .price {
+            float: right;
+            font-weight: bold;
+            color: var(--accent-neon);
+        }
+
+        .review-item .reviewer-name {
+            font-weight: bold;
+            color: var(--accent-neon);
+            margin-bottom: calc(var(--spacing-unit) * 0.2);
+        }
+
+        .review-item .review-rating {
+            color: #ffc107;
+            font-size: 0.9rem;
+            margin-bottom: calc(var(--spacing-unit) * 0.5);
+        }
+        .review-item .review-text {
+            color: var(--text-dark);
+            font-size: 0.9rem;
+        }
+
+        .footer-nav {
+            background-color: var(--secondary-bg);
+            padding: calc(var(--spacing-unit) * 0.8) var(--spacing-unit);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3);
+            border-top: 1px solid var(--border-color);
+            position: sticky;
+            bottom: 0;
+            width: 100%;
+        }
+
+        .nav-item {
+            text-align: center;
+            color: var(--text-dark);
+            text-decoration: none;
+            font-size: 0.8rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: color 0.3s ease;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            color: var(--accent-neon);
+        }
+
+        .nav-item .icon {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 1.3rem;
+            }
+            .main-content {
+                padding: var(--spacing-unit);
+            }
+            .restaurant-image {
+                height: 150px;
+                border-radius: 8px;
+            }
+            .restaurant-details-card {
+                padding: var(--spacing-unit);
+                border-radius: 8px;
+            }
+            .restaurant-details-card h2 {
+                font-size: 1.8rem;
+            }
+            .action-buttons {
+                flex-direction: column;
+            }
+            .btn {
+                font-size: 0.9rem;
+                padding: calc(var(--spacing-unit) * 0.7) var(--spacing-unit);
+            }
+            .section-title {
+                font-size: 1.2rem;
+            }
+            .menu-item, .review-item {
+                padding: calc(var(--spacing-unit) * 0.8);
+                border-radius: 6px;
+            }
+            .footer-nav {
+                padding: calc(var(--spacing-unit) * 0.5) var(--spacing-unit);
+            }
+            .nav-item {
+                font-size: 0.75rem;
+            }
+            .nav-item .icon {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <a href="dashboard.html" class="icon-btn">←</a>
+        <h1>Restaurant Details</h1>
+        <div class="icon-btn" onclick="alert('Share options will go here!');">🔗</div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <!-- Restaurant Image Section -->
+        <div class="restaurant-image">
+            Restaurant Photo Carousel Placeholder
+        </div>
+
+        <!-- Restaurant Details Card -->
+        <section class="restaurant-details-card">
+            <h2>The Golden Spoon</h2>
+            <div class="meta-info">
+                <span>Italian Cuisine</span>
+                <span class="rating">★★★★☆ (120 Reviews)</span>
+            </div>
+            <p class="description">
+                A charming Italian eatery known for its authentic pasta, wood-fired pizzas, and a selection of fine wines. Perfect for a romantic dinner or a group gathering.
+            </p>
+            <div class="meta-info">
+                <span>📍 123 Main Street, Cityville</span>
+                <span>🕒 Open until 11:00 PM</span>
+            </div>
+            <div class="action-buttons">
+                <a href="#" class="btn primary" onclick="alert('Table booking feature not implemented in prototype.');">Book Table</a>
+                <a href="group-planning.html" class="btn">Join a Party Here</a>
+            </div>
+        </section>
+
+        <!-- Menu Section -->
+        <section class="menu-section">
+            <h3 class="section-title">Menu Highlights</h3>
+            <div class="menu-item">
+                <h4>Pasta Carbonara <span class="price">$18.00</span></h4>
+                <p>Classic Roman pasta dish with guanciale, egg yolk, Pecorino Romano.</p>
+            </div>
+            <div class="menu-item">
+                <h4>Margherita Pizza <span class="price">$15.00</span></h4>
+                <p>Tomato, mozzarella, fresh basil.</p>
+            </div>
+            <div class="menu-item">
+                <h4>Tiramisu <span class="price">$9.00</span></h4>
+                <p>Traditional coffee-flavored Italian dessert.</p>
+            </div>
+        </section>
+
+        <!-- Reviews Section -->
+        <section class="reviews-section">
+            <h3 class="section-title">Reviews</h3>
+            <div class="review-item">
+                <p class="reviewer-name">Jane D.</p>
+                <p class="review-rating">★★★★★</p>
+                <p class="review-text">"Absolutely loved the ambiance and the Carbonara was divine! A must-visit."</p>
+            </div>
+            <div class="review-item">
+                <p class="reviewer-name">Mark S.</p>
+                <p class="review-rating">★★★★☆</p>
+                <p class="review-text">"Great place for a casual night out. Pizza was excellent, service a bit slow."</p>
+            </div>
+            <a href="#" class="btn" style="margin-top: var(--spacing-unit);" onclick="alert('View all reviews feature not implemented in prototype.');">View All Reviews</a>
+        </section>
+    </main>
+
+    <!-- Footer Navigation -->
+    <footer class="footer-nav">
+        <a href="dashboard.html" class="nav-item">
+            <span class="icon">🏠</span>
+            <span>Home</span>
+        </a>
+        <a href="map-view.html" class="nav-item">
+            <span class="icon">📍</span>
+            <span>Map</span>
+        </a>
+        <a href="chat.html" class="nav-item">
+            <span class="icon">💬</span>
+            <span>Chat</span>
+        </a>
+        <a href="group-planning.html" class="nav-item">
+            <span class="icon">🎉</span>
+            <span>Groups</span>
+        </a>
+        <a href="user-profile.html" class="nav-item">
+            <span class="icon">👤</span>
+            <span>Profile</span>
+        </a>
+    </footer>
+
+    <!-- Back to Index Link (for prototype navigation) -->
+    <p style="text-align: center; margin-top: 1rem; font-size: 0.8rem; color: var(--text-dark);">
+        <a href="index.html" style="color: var(--accent-neon); text-decoration: none;">Back to Prototype Index</a>
+    </p>
+</body>
+</html>
+```
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat - Party Night App</title>
+    <style>
+        /* Shared Wireframe Styles */
+        :root {
+            --primary-bg: #1a1a2e; /* Dark background */
+            --secondary-bg: #16213e; /* Slightly lighter dark */
+            --accent-neon: #e94560; /* Vibrant red/pink */
+            --text-light: #e0e0e0;
+            --text-dark: #a0a0a0;
+            --border-color: #0f3460;
+            --button-bg: #533483; /* Purple */
+            --button-hover: #e94560;
+            --spacing-unit: 1rem;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+            background-color: var(--primary-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background-color: var(--secondary-bg);
+            padding: var(--spacing-unit);
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header h1 {
+            color: var(--accent-neon);
+            font-size: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .header .icon-btn {
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--text-light);
+            padding: 0 0.5rem;
+            text-decoration: none;
+        }
+
+        .main-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            padding: calc(var(--spacing-unit) * 1.5);
+            max-width: 600px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .chat-list {
+            flex-grow: 1;
+            overflow-y: auto;
+            margin-bottom: var(--spacing-unit);
+            background-color: var(--secondary-bg);
+            border-radius: 12px;
+            padding: var(--spacing-unit);
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border-color);
+        }
+
+        .chat-message {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: var(--spacing-unit);
+        }
+
+        .chat-message.sent {
+            justify-content: flex-end;
+        }
+
+        .chat-message.received .message-bubble {
+            background-color: #2c3a57;
+            border-bottom-left-radius: 4px;
+        }
+
+        .chat-message.sent .message-bubble {
+            background-color: var(--button-bg);
+            border-bottom-right-radius: 4px;
+        }
+
+        .message-bubble {
+            max-width: 80%;
+            padding: calc(var(--spacing-unit) * 0.8) var(--spacing-unit);
+            border-radius: 12px;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            color: var(--text-light);
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        .message-bubble::before {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-style: solid;
+        }
+
+        .chat-message.received .message-bubble::before {
+            border-width: 0 10px 10px 0;
+            border-color: transparent #2c3a57 transparent transparent;
+            left: -10px;
+            top: 0;
+        }
+
+        .chat-message.sent .message-bubble::before {
+            border-width: 0 0 10px 10px;
+            border-color: transparent transparent transparent var(--button-bg);
+            right: -10px;
+            top: 0;
+        }
+
+        .chat-input-area {
+            display: flex;
+            gap: calc(var(--spacing-unit) * 0.5);
+            padding-top: var(--spacing-unit);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .chat-input-area input {
+            flex-grow: 1;
+            padding: calc(var(--spacing-unit) * 0.8);
+            background-color: #2c3a57;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-light);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .chat-input-area input:focus {
+            border-color: var(--accent-neon);
+        }
+
+        .send-btn {
+            background-color: var(--accent-neon);
+            color: var(--text-light);
+            border: none;
+            border-radius: 8px;
+            padding: calc(var(--spacing-unit) * 0.8) calc(var(--spacing-unit) * 1.2);
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .send-btn:hover {
+            background-color: #c73751;
+            transform: translateY(-2px);
+        }
+
+        .send-btn:active {
+            transform: translateY(0);
+        }
+
+        .footer-nav {
+            background-color: var(--secondary-bg);
+            padding: calc(var(--spacing-unit) * 0.8) var(--spacing-unit);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3);
+            border-top: 1px solid var(--border-color);
+            position: sticky;
+            bottom: 0;
+            width: 100%;
+        }
+
+        .nav-item {
+            text-align: center;
+            color: var(--text-dark);
+            text-decoration: none;
+            font-size: 0.8rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: color 0.3s ease;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            color: var(--accent-neon);
+        }
+
+        .nav-item .icon {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 1.3rem;
+            }
+            .main-content {
+                padding: var(--spacing-unit);
+            }
+            .chat-list {
+                padding: calc(var(--spacing-unit) * 0.8);
+            }
+            .message-bubble {
+                font-size: 0.9rem;
+                padding: calc(var(--spacing-unit) * 0.7) calc(var(--spacing-unit) * 0.9);
+            }
+            .chat-input-area input {
+                font-size: 0.9rem;
+                padding: calc(var(--spacing-unit) * 0.7);
+            }
+            .send-btn {
+                font-size: 0.9rem;
+                padding: calc(var(--spacing-unit) * 0.7) calc(var(--spacing-unit) * 1);
+            }
+            .footer-nav {
+                padding: calc(var(--spacing-unit) * 0.5) var(--spacing-unit);
+            }
+            .nav-item {
+                font-size: 0.75rem;
+            }
+            .nav-item .icon {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <a href="dashboard.html" class="icon-btn">←</a>
+        <h1>Chat with John Doe</h1>
+        <div class="icon-btn" onclick="alert('Chat options (e.g., call, block) will go here!');">⋮</div>
+    </header>
+
+    <!-- Main Content Area - Chat Interface -->
+    <main class="main-content">
+        <!-- Chat Message List -->
+        <section class="chat-list">
+            <!-- Received Message -->
+            <div class="chat-message received">
+                <div class="message-bubble">
+                    Hey Catherine! Long time no see. How's it going?
+                </div>
+            </div>
+            <!-- Sent Message -->
+            <div class="chat-message sent">
+                <div class="message-bubble">
+                    Hi John! I'm doing great, just looking for some fun nightlife spots and maybe a new restaurant.
+                </div>
+            </div>
+            <!-- Received Message -->
+            <div class="chat-message received">
+                <div class="message-bubble">
+                    Awesome! I was thinking of checking out "The Golden Spoon" tonight, heard their Italian food is amazing. Wanna join?
+                </div>
+            </div>
+            <!-- Sent Message -->
+            <div class="chat-message sent">
+                <div class="message-bubble">
+                    The Golden Spoon! Yes, I've heard great things. I'd love to! What time were you thinking?
+                </div>
+            </div>
+            <!-- Received Message -->
+            <div class="chat-message received">
+                <div class="message-bubble">
+                    How about 8 PM? We could grab a drink nearby first.
+                </div>
+            </div>
+            <!-- Sent Message -->
+            <div class="chat-message sent">
+                <div class="message-bubble">
+                    Perfect! See you then! 🎉
+                </div>
+            </div>
+        </section>
+
+        <!-- Chat Input Area -->
+        <section class="chat-input-area">
+            <input type="text" placeholder="Type a message..." aria-label="Type your message">
+            <button class="send-btn">Send</button>
+        </section>
+    </main>
+
+    <!-- Footer Navigation -->
+    <footer class="footer-nav">
+        <a href="dashboard.html" class="nav-item">
+            <span class="icon">🏠</span>
+            <span>Home</span>
+        </a>
+        <a href="map-view.html" class="nav-item">
+            <span class="icon">📍</span>
+            <span>Map</span>
+        </a>
+        <a href="chat.html" class="nav-item active">
+            <span class="icon">💬</span>
+            <span>Chat</span>
+        </a>
+        <a href="group-planning.html" class="nav-item">
+            <span class="icon">🎉</span>
+            <span>Groups</span>
+        </a>
+        <a href="user-profile.html" class="nav-item">
+            <span class="icon">👤</span>
+            <span>Profile</span>
+        </a>
+    </footer>
+
+    <!-- Back to Index Link (for prototype navigation) -->
+    <p style="text-align: center; margin-top: 1rem; font-size: 0.8rem; color: var(--text-dark);">
+        <a href="index.html" style="color: var(--accent-neon); text-decoration: none;">Back to Prototype Index</a>
+    </p>
+</body>
+</html>
+```
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Group Planning - Party Night App</title>
+    <style>
+        /* Shared Wireframe Styles */
+        :root {
+            --primary-bg: #1a1a2e; /* Dark background */
+            --secondary-bg: #16213e; /* Slightly lighter dark */
+            --accent-neon: #e94560; /* Vibrant red/pink */
+            --text-light: #e0e0e0;
+            --text-dark: #a0a0a0;
+            --border-color: #0f3460;
+            --button-bg: #533483; /* Purple */
+            --button-hover: #e94560;
+            --spacing-unit: 1rem;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+            background-color: var(--primary-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background-color: var(--secondary-bg);
+            padding: var(--spacing-unit);
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header h1 {
+            color: var(--accent-neon);
+            font-size: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .header .icon-btn {
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--text-light);
+            padding: 0 0.5rem;
+            text-decoration: none;
+        }
+
+        .main-content {
+            flex-grow: 1;
+            padding: calc(var(--spacing-unit) * 1.5);
+            max-width: 600px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .section-card {
+            background-color: var(--secondary-bg);
+            padding: calc(var(--spacing-unit) * 1.5);
+            border-radius: 12px;
+            margin-bottom: calc(var(--spacing-unit) * 1.5);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--border-color);
+        }
+
+        .section-card h2 {
+            color: var(--accent-neon);
+            margin-bottom: var(--spacing-unit);
+            font-size: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: calc(var(--spacing-unit) * 0.5);
+        }
+
+        .form-group {
+            margin-bottom: var(--spacing-unit);
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: calc(var(--spacing-unit) * 0.5);
+            color: var(--text-light);
+            font-weight: bold;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="datetime-local"],
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: calc(var(--spacing-unit) * 0.8);
+            background-color: #2c3a57;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-light);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--accent-neon);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: calc(var(--spacing-unit) * 0.8) calc(var(--spacing-unit) * 1.5);
+            background-color: var(--button-bg);
+            color: var(--text-light);
+            text-decoration: none;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            margin-top: calc(var(--spacing-unit) * 1.5);
+        }
+
+        .btn.primary {
+            background-color: var(--accent-neon);
+        }
+
+        .btn:hover {
+            background-color: var(--button-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+        }
+
+        .group-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .group-item {
+            background-color: #2c3a57;
+            padding: var(--spacing-unit);
+            border-radius: 8px;
+            margin-bottom: var(--spacing-unit);
+            display: flex;
+            flex-direction: column;
+            gap: calc(var(--spacing-unit) * 0.5);
+            border: 1px solid var(--border-color);
+        }
+
+        .group-item h3 {
+            color: var(--text-light);
+            font-size: 1.2rem;
+        }
+
+        .group-item p {
+            color: var(--text-dark);
+            font-size: 0.9rem;
+        }
+
+        .group-item .details {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--text-dark);
+        }
+
+        .group-item .join-btn {
+            background-color: var(--button-bg);
+            color: var(--text-light);
+            padding: calc(var(--spacing-unit) * 0.6) var(--spacing-unit);
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            align-self: flex-end;
+            transition: background-color 0.3s ease;
+        }
+
+        .group-item .join-btn:hover {
+            background-color: var(--button-hover);
+        }
+
+        .footer-nav {
+            background-color: var(--secondary-bg);
+            padding: calc(var(--spacing-unit) * 0.8) var(--spacing-unit);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3);
+            border-top: 1px solid var(--border-color);
+            position: sticky;
+            bottom: 0;
+            width: 100%;
+        }
+
+        .nav-item {
+            text-align: center;
+            color: var(--text-dark);
+            text-decoration: none;
+            font-size: 0.8rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: color 0.3s ease;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            color: var(--accent-neon);
+        }
+
+        .nav-item .icon {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 1.3rem;
+            }
+            .main-content {
+                padding: var(--spacing-unit);
+            }
+            .section-card {
+                padding: var(--spacing-unit);
+                border-radius: 8px;
+            }
+            .section-card h2 {
+                font-size: 1.3rem;
+            }
+            .btn {
+                font-size: 0.9rem;
+                padding: calc(var(--spacing-unit) * 0.7) var(--spacing-unit);
+            }
+            .group-item {
+                padding: calc(var(--spacing-unit) * 0.8);
+                font-size: 0.9rem;
+            }
+            .footer-nav {
+                padding: calc(var(--spacing-unit) * 0.5) var(--spacing-unit);
+            }
+            .nav-item {
+                font-size: 0.75rem;
+            }
+            .nav-item .icon {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <a href="dashboard.html" class="icon-btn">←</a>
+        <h1>Group Planning</h1>
+        <div class="icon-btn" onclick="alert('Filter/Sort options will go here!');">⚙️</div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <!-- Create Group Section -->
+        <section class="section-card">
+            <h2>Create a New Party / Group</h2>
+            <form>
+                <div class="form-group">
+                    <label for="group-name">Party Name</label>
+                    <input type="text" id="group-name" placeholder="e.g., Friday Night Bites & Brews" required>
+                </div>
+                <div class="form-group">
+                    <label for="group-description">Description</label>
+                    <textarea id="group-description" placeholder="What's the plan? What kind of vibe?" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="group-location">Location (Restaurant/Bar)</label>
+                    <input type="text" id="group-location" placeholder="e.g., The Golden Spoon, The Funky Bar">
+                </div>
+                <div class="form-group">
+                    <label for="group-time">Date & Time</label>
+                    <input type="datetime-local" id="group-time" required>
+                </div>
+                <div class="form-group">
+                    <label for="group-capacity">Max Members (Optional)</label>
+                    <input type="number" id="group-capacity" min="2" placeholder="e.g., 6">
+                </div>
+                <button type="submit" class="btn primary" onclick="alert('Group creation feature not implemented in prototype.');">Create Party!</button>
+            </form>
+        </section>
+
+        <!-- Join Existing Group Section -->
+        <section class="section-card">
+            <h2>Browse & Join Parties</h2>
+            <ul class="group-list">
+                <!-- Placeholder Group Item 1 -->
+                <li class="group-item">
+                    <h3>Dinner & Drinks at "Neon Burger Joint"</h3>
+                    <p>Looking for fun people to join for burgers and milkshakes tonight!</p>
+                    <div class="details">
+                        <span>🗓️ Tonight, 7:30 PM</span>
+                        <span>👥 3/5 Members</span>
+                    </div>
+                    <a href="chat.html" class="join-btn">Join Group</a>
+                </li>
+                <!-- Placeholder Group Item 2 -->
+                <li class="group-item">
+                    <h3>Live Music at "The Electric Lounge"</h3>
+                    <p>Rock out with us to some great local bands. Come prepared to dance!</p>
+                    <div class="details">
+                        <span>🗓️ Sat, Sep 23rd, 9:00 PM</span>
+                        <span>👥 7/10 Members</span>
+                    </div>
+                    <a href="chat.html" class="join-btn">Join Group</a>
+                </li>
+                <!-- Placeholder Group Item 3 -->
+                <li class="group-item">
+                    <h3>Sushi & Sake Night</h3>
+                    <p>Casual get-together for Japanese food lovers at Sake Sushi Bar.</p>
+                    <div class="details">
+                        <span>🗓️ Fri, Sep 22nd, 8:00 PM</span>
+                        <span>👥 2/4 Members</span>
+                    </div>
+                    <a href="chat.html" class="join-btn">Join Group</a>
+                </li>
+                <!-- More group items can be added here -->
+            </ul>
+        </section>
+    </main>
+
+    <!-- Footer Navigation -->
+    <footer class="footer-nav">
+        <a href="dashboard.html" class="nav-item">
+            <span class="icon">🏠</span>
+            <span>Home</span>
+        </a>
+        <a href="map-view.html" class="nav-item">
+            <span class="icon">📍</span>
+            <span>Map</span>
+        </a>
+        <a href="chat.html" class="nav-item">
+            <span class="icon">💬</span>
+            <span>Chat</span>
+        </a>
+        <a href="group-planning.html" class="nav-item active">
+            <span class="icon">🎉</span>
+            <span>Groups</span>
+        </a>
+        <a href="user-profile.html" class="nav-item">
+            <span class="icon">👤</span>
+            <span>Profile</span>
+        </a>
+    </footer>
+
+    <!-- Back to Index Link (for prototype navigation) -->
+    <p style="text-align: center; margin-top: 1rem; font-size: 0.8rem; color: var(--text-dark);">
+        <a href="index.html" style="color: var(--accent-neon); text-decoration: none;">Back to Prototype Index</a>
+    </p>
+</body>
+</html>
+```
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Party Night App</title>
+    <style>
+        /* Shared Wireframe Styles */
+        :root {
+            --primary-bg: #1a1a2e; /* Dark background */
+            --secondary-bg: #16213e; /* Slightly lighter dark */
+            --accent-neon: #e94560; /* Vibrant red/pink */
+            --text-light: #e0e0e0;
+            --text-dark: #a0a0a0;
+            --border-color: #0f3460;
+            --button-bg: #533483; /* Purple */
+            --button-hover: #e94560;
+            --spacing-unit: 1rem;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+            background-color: var(--primary-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background-color: var(--secondary-bg);
+            padding: var(--spacing-unit);
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header h1 {
+            color: var(--accent-neon);
+            font-size: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .header .icon-btn {
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--text-light);
+            padding: 0 0.5rem;
+            text-decoration: none;
+        }
+
+        .main-content {
+            flex-grow: 1;
+            padding: calc(var(--spacing-unit) * 1.5);
+            max-width: 600px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .settings-list {
+            list-style: none;
+            padding: 0;
+            background-color: var(--secondary-bg);
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--border-color);
+        }
+
+        .settings-item {
+            padding: calc(var(--spacing-unit) * 1.2) calc(var(--spacing-unit) * 1.5);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .settings-item:last-child {
+            border-bottom: none;
+        }
+
+        .settings-item:hover {
+            background-color: #2c3a57;
+        }
+
+        .settings-item a {
+            color: var(--text-light);
+            text-decoration: none;
+            flex-grow: 1;
+            font-size: 1rem;
+        }
+
+        .settings-item .arrow-icon {
+            color: var(--text-dark);
+            font-size: 1.2rem;
+            margin-left: var(--spacing-unit);
+        }
+
+        .settings-item .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 45px;
+            height: 25px;
+        }
+
+        .settings-item .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .settings-item .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .settings-item .slider:before {
+            position: absolute;
+            content: "";
+            height: 19px;
+            width: 19px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        .settings-item input:checked + .slider {
+            background-color: var(--accent-neon);
+        }
+
+        .settings-item input:checked + .slider:before {
+            transform: translateX(20px);
+        }
+
+        .logout-btn {
+            background-color: #dc3545; /* Red for logout */
+            color: var(--text-light);
+            padding: calc(var(--spacing-unit) * 0.8) calc(var(--spacing-unit) * 1.5);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            display: block;
+            width: 100%;
+            text-align: center;
+            margin-top: calc(var(--spacing-unit) * 2);
+        }
+
+        .logout-btn:hover {
+            background-color: #c82333;
+            transform: translateY(-2px);
+        }
+
+        .footer-nav {
+            background-color: var(--secondary-bg);
+            padding: calc(var(--spacing-unit) * 0.8) var(--spacing-unit);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3);
+            border-top: 1px solid var(--border-color);
+            position: sticky;
+            bottom: 0;
+            width: 100%;
+        }
+
+        .nav-item {
+            text-align: center;
+            color: var(--text-dark);
+            text-decoration: none;
+            font-size: 0.8rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: color 0.3s ease;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            color: var(--accent-neon);
+        }
+
+        .nav-item .icon {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 1.3rem;
+            }
+            .main-content {
+                padding: var(--spacing-unit);
+            }
+            .settings-list {
+                border-radius: 8px;
+            }
+            .settings-item {
+                padding: calc(var(--spacing-unit) * 1);
+            }
+            .settings-item a {
+                font-size: 0.95rem;
+            }
+            .logout-btn {
+                font-size: 0.95rem;
+                padding: calc(var(--spacing-unit) * 0.7) calc(var(--spacing-unit) * 1.2);
+            }
+            .footer-nav {
+                padding: calc(var(--spacing-unit) * 0.5) var(--spacing-unit);
+            }
+            .nav-item {
+                font-size: 0.75rem;
+            }
+            .nav-item .icon {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <a href="dashboard.html" class="icon-btn">←</a>
+        <h1>Settings</h1>
+        <div class="icon-btn" style="visibility: hidden;"></div> <!-- Placeholder to balance header -->
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <ul class="settings-list">
+            <!-- Account Settings -->
+            <li class="settings-item" onclick="alert('Account Settings page.');">
+                <a href="#">Account Settings</a>
+                <span class="arrow-icon">›</span>
+            </li>
+            <!-- Notification Settings -->
+            <li class="settings-item" onclick="alert('Notification Settings page.');">
+                <a href="#">Notifications</a>
+                <span class="arrow-icon">›</span>
+            </li>
+            <!-- Privacy Settings -->
+            <li class="settings-item" onclick="alert('Privacy Settings page.');">
+                <a href="#">Privacy</a>
+                <span class="arrow-icon">›</span>
+            </li>
+            <!-- Dark Mode Toggle -->
+            <li class="settings-item">
+                <a href="#">Dark Mode</a>
+                <label class="toggle-switch">
+                    <input type="checkbox" checked>
+                    <span class="slider round"></span>
+                </label>
+            </li>
+            <!-- Help & Support -->
+            <li class="settings-item" onclick="alert('Help & Support page.');">
+                <a href="#">Help & Support</a>
+                <span class="arrow-icon">›</span>
+            </li>
+            <!-- About App -->
+            <li class="settings-item" onclick="alert('About page with version info.');">
+                <a href="#">About App</a>
+                <span class="arrow-icon">›</span>
+            </li>
+        </ul>
+
+        <!-- Logout Button -->
+        <button class="logout-btn" onclick="location.href='login.html'; alert('Logged out successfully!');">
+            Log Out
+        </button>
+    </main>
+
+    <!-- Footer Navigation -->
+    <footer class="footer-nav">
+        <a href="dashboard.html" class="nav-item">
+            <span class="icon">🏠</span>
+            <span>Home</span>
+        </a>
+        <a href="map-view.html" class="nav-item">
+            <span class="icon">📍</span>
+            <span>Map</span>
+        </a>
+        <a href="chat.html" class="nav-item">
+            <span class="icon">💬</span>
+            <span>Chat</span>
+        </a>
+        <a href="group-planning.html" class="nav-item">
+            <span class="icon">🎉</span>
+            <span>Groups</span>
+        </a>
+        <a href="user-profile.html" class="nav-item">
+            <span class="icon">👤</span>
+            <span>Profile</span>
+        </a>
+    </footer>
+
+    <!-- Back to Index Link (for prototype navigation) -->
+    <p style="text-align: center; margin-top: 1rem; font-size: 0.8rem; color: var(--text-dark);">
+        <a href="index.html" style="color: var(--accent-neon); text-decoration: none;">Back to Prototype Index</a>
+    </p>
+</body>
+</html>
+```
